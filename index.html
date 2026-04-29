@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>servermc panel</title>
+		<style>
+			img {
+				max-width: 10%;
+			}
+			select,
+			::picker(select) {
+				appearance: base-select;
+			}
+			select option img {
+				width: 24px;
+				height: 24px;
+				vertical-align: middle;
+				margin-right: 8px;
+			}
+		</style>
+	</head>
+	<body>
+		<h1>entities</h1>
+
+		<h2>spawn</h2>
+		<form id="spawn-form">
+			<select name="type" id="type-select">
+				<button type="button">
+					<selectedcontent></selectedcontent>
+				</button>
+				<option value="" disabled selected>select a mob</option>
+			</select>
+			<input name="x" type="number" step="any" placeholder="x" required />
+			<input name="y" type="number" step="any" placeholder="y" required />
+			<input name="z" type="number" step="any" placeholder="z" required />
+			<input name="dimension" placeholder="minecraft:overworld" />
+			<input name="nbt" placeholder="nbt (optional)" />
+			<button type="submit">spawn</button>
+		</form>
+
+		<h2>list</h2>
+		<button id="refresh">refresh</button>
+		<div id="list"></div>
+
+		<script src="app.js">
+			
+		</script>
+	</body>
+</html>
