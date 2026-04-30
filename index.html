@@ -24,16 +24,17 @@
 
 		<h2>spawn</h2>
 		<form id="spawn-form">
-			<select name="type" id="type-select">
-				<button type="button">
-					<selectedcontent></selectedcontent>
-				</button>
-				<option value="" disabled selected>select a mob</option>
+			<select name="type" id="type-select" required>
+				<option disabled selected>select a mob</option>
 			</select>
 			<input name="x" type="number" step="any" placeholder="x" required />
 			<input name="y" type="number" step="any" placeholder="y" required />
 			<input name="z" type="number" step="any" placeholder="z" required />
-			<input name="dimension" placeholder="minecraft:overworld" />
+			<select name="dimension" id="dimensionn">
+				<option value="overworld">overworld</option>
+				<option value="the_nether">nether</option>
+				<option value="the_end">end</option>
+			</select>
 			<input name="nbt" placeholder="nbt (optional)" />
 			<button type="submit">spawn</button>
 		</form>
@@ -42,8 +43,6 @@
 		<button id="refresh">refresh</button>
 		<div id="list"></div>
 
-		<script src="app.js">
-			
-		</script>
+		<script src="app.js"></script>
 	</body>
 </html>
