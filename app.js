@@ -1,5 +1,6 @@
 const form = document.querySelector("#spawn-form");
 const select = document.querySelector("#type-select");
+const delet = document.querySelector("#delete");
 const API = "http://10.69.4.8:3000/v1";
 document.addEventListener("DOMContentLoaded", () => {
 	searchMobs();
@@ -46,4 +47,20 @@ function createOptions(img, name) {
 	option.value = name;
 	option.innerHTML = `<img src="public/${img}"></img> ${name}`;
 	select.appendChild(option);
+}
+delet.addEventListener("click", () => {
+	deleteALLMobs();
+});
+async function deleteALLMobs() {
+	const request = await fetch("http://10.69.2.217:3000/v1/entities");
+	const requestjson = await request.json();
+	console.log(requestjson);
+	for (let i = 0; i < requestjson.length; i++) {
+		const deleting = await fetch(
+			"http://10.69.2.217:3000/v1/entities/" + requestjson[i].id,
+			{
+				method: "DELETE",
+			},
+		);
+	}
 }
